@@ -1,0 +1,827 @@
+/* --- 1. Global Variables & Premium Reset --- */
+:root {
+  --primary-green: #1a4332; /* Deep Forest Green */
+  --accent-green: #40916c; /* Vibrant Leaf Green */
+  --sand-bg: #f4f1de; /* Warm Organic Background */
+  --white: #ffffff;
+  --dark-text: #1f2421;
+  --accent-orange: #e07a5f; /* Terracotta for buttons/badges */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy smooth */
+}
+
+/* Import Premium Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--sand-bg);
+  color: var(--dark-text);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", serif;
+  color: var(--primary-green);
+}
+
+/* --- 2. Glassmorphism Navbar --- */
+nav {
+  position: sticky;
+  top: 0;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.8); /* Semi-transparent */
+  backdrop-filter: blur(12px); /* The Blur Effect */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: 0.3s ease;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* Underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-green);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.cart-icon {
+  position: relative;
+  font-size: 1.4rem;
+  color: var(--primary-green);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.cart-icon:hover {
+  transform: scale(1.1);
+}
+
+.cart-icon span {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--accent-orange);
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 50%;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 3. Cinematic Hero Section --- */
+header#home {
+  height: 90vh; /* Taller */
+  position: relative;
+  background: linear-gradient(rgba(26, 67, 50, 0.4), rgba(26, 67, 50, 0.2)),
+    url("https://images.unsplash.com/photo-1470058869958-2a77ade41c02?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax Effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); /* Slanted bottom edge */
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-primary {
+  background: var(--accent-orange);
+  color: white;
+  padding: 15px 40px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(224, 122, 95, 0.4);
+}
+
+.btn-primary:hover {
+  background: #c45a3e;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(224, 122, 95, 0.6);
+}
+
+/* --- 4. Interactive Product Grid --- */
+section {
+  padding: 5rem 5%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 3rem;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent-orange);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 2rem;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Image Zoom Effect */
+.img-wrapper {
+  overflow: hidden;
+  height: 250px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.1);
+}
+
+.card-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.card-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.card-info .category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 15px;
+}
+.card-info .price {
+  font-weight: 700;
+  color: var(--accent-green);
+  font-size: 1.2rem;
+  margin-top: auto;
+}
+
+/* Floating "Add" icon on card hover */
+.card-overlay-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition);
+  color: var(--primary-green);
+}
+
+.product-card:hover .card-overlay-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 5. Testimonials (Modern Cards) --- */
+#reviews {
+  background: #e9ecef;
+  position: relative;
+}
+.review-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.review-card {
+  background: var(--white);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  flex: 1;
+  min-width: 300px;
+  max-width: 350px;
+  text-align: center;
+  position: relative;
+}
+
+.review-card::before {
+  content: "“";
+  font-size: 5rem;
+  color: var(--accent-orange);
+  opacity: 0.2;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-family: serif;
+}
+
+.stars {
+  color: #ffb703;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+.review-card p {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 20px;
+}
+.review-card h4 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- 6. Cart Sidebar (Glassy) --- */
+/* --- REPLACEMENT: Solid & Structured Cart Sidebar --- */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 400px; /* Wide enough for details */
+  height: 100vh; /* Full height */
+  background: #ffffff; /* Solid White - Fixes the transparency issue */
+  box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+  z-index: 5000; /* Top priority */
+  transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+}
+
+.cart-sidebar.active {
+  right: 0;
+}
+
+.cart-header {
+  padding: 20px;
+  background: var(--primary-green);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+#cart-items {
+  flex-grow: 1; /* Takes up all available middle space */
+  overflow-y: auto; /* Scroll only the items, not the whole cart */
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+/* Individual Cart Item Styling */
+.cart-item {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cart-footer {
+  padding: 25px;
+  background: white;
+  border-top: 1px solid #eee;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0; /* Pin to bottom */
+}
+
+.total {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* --- NEW: Lazy Load Animation Keyframes --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Class added by JS to new items */
+.fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* --- FIX: Green Payment Popup (Toast) --- */
+#toast {
+  visibility: hidden;
+  min-width: 300px;
+  background-color: #2d6a4f; /* Deep Green */
+  color: #fff;
+  text-align: center;
+  border-radius: 50px; /* Pill shape */
+  padding: 15px 25px;
+  position: fixed;
+  z-index: 6000; /* Highest Z-Index to sit on top of everything */
+  left: 50%;
+  top: 20px; /* Show at TOP instead of bottom for better visibility */
+  transform: translateX(-50%) translateY(-100%); /* Start hidden above screen */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy effect */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0); /* Slide down into view */
+}
+
+/* --- 7. Modal System (Clean & Center) --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 3000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(31, 36, 33, 0.8); /* Darker overlay */
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 800px;
+  position: relative;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-body {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.modal-body img {
+  width: 50%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+}
+
+.modal-info h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.modal-info .modal-category {
+  background: var(--light-green);
+  color: var(--primary-green);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+#modal-desc {
+  margin: 20px 0;
+  color: #555;
+  font-size: 1.1rem;
+}
+#modal-price {
+  font-size: 2rem;
+  color: var(--accent-green);
+  margin-bottom: 25px;
+}
+
+.modal-actions input {
+  padding: 15px;
+  width: 70px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Refinements */
+@media (max-width: 1200px) {
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .modal-body {
+    flex-direction: column;
+  }
+  .modal-body img {
+    width: 100%;
+    height: 250px;
+  }
+}
+@media (max-width: 600px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  .cart-sidebar {
+    width: 100%;
+  }
+}
+/* --- 9. Modern Footer Styles --- */
+.site-footer {
+  background-color: #1b4332; /* Dark Green */
+  color: #fff;
+  padding: 4rem 5% 1rem;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-white {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand p {
+  opacity: 0.8;
+  max-width: 300px;
+}
+
+.footer-social h3 {
+  color: #fff; /* Override default green heading */
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* Brand Colors on Hover */
+.social-link:hover {
+  transform: translateY(-3px);
+}
+.social-link.inst:hover {
+  background: #e1306c;
+}
+.social-link.lin:hover {
+  background: #0077b5;
+}
+.social-link.yt:hover {
+  background: #ff0000;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* --- FIX: Ensure Cart & Toast don't show at bottom --- */
+/* If these are visible at the bottom, your CSS wasn't catching them */
+#cart-modal {
+  position: fixed !important; /* Force it out of flow */
+}
+
+#toast {
+  position: fixed !important;
+  visibility: hidden; /* Ensure it starts hidden */
+}
+/* --- 10. Chatbot Widget Styles --- */
+
+/* The Round Floating Launcher Button */
+#chat-launcher {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: var(--accent-orange);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(224, 122, 95, 0.5);
+  z-index: 4000;
+  transition: transform 0.3s ease;
+}
+
+#chat-launcher:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* The Chat Window (Hidden by default) */
+#chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 350px;
+  height: 450px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 4000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#chat-window.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Header */
+.chat-header {
+  background: var(--primary-green);
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.close-chat {
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+/* Messages Area */
+#chat-messages {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Message Bubbles */
+.message {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  position: relative;
+  animation: popIn 0.3s ease;
+}
+
+.bot-msg {
+  background: #e9ecef;
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.user-msg {
+  background: var(--primary-green);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Input Area */
+.chat-input-area {
+  padding: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 10px;
+  background: white;
+}
+
+#chat-input {
+  flex-grow: 1;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 10px 15px;
+  outline: none;
+}
+
+#chat-send-btn {
+  background: var(--primary-green);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#chat-send-btn:hover {
+  background: var(--accent-green);
+}

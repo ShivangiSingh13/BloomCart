@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-4F2E6W9948"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-4F2E6W9948");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BloomCart | Plant & Garden Store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <!-- Google tag (gtag.js) -->
+
+  <body>
+    <nav id="navbar">
+      <div class="logo"><i class="fas fa-leaf"></i> BloomCart</div>
+      <ul class="nav-links">
+        <li><a href="#home">Start</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+      <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+      </div>
+    </nav>
+
+    <header id="home">
+      <div class="hero-content">
+        <h1>Bring Nature Home</h1>
+        <p>
+          Premium plants and high-quality gardening gear delivered to your door.
+        </p>
+        <button
+          class="btn-primary"
+          onclick="document.getElementById('products').scrollIntoView()"
+        >
+          Shop Now
+        </button>
+      </div>
+    </header>
+
+    <section id="products">
+      <h2>Our Collection</h2>
+      <div class="grid-container" id="product-grid"></div>
+      <div id="load-trigger">
+        <p>Loading more items...</p>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2>Customer Reviews</h2>
+      <div class="review-container">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "The Monstera I bought arrived in perfect condition. Highly
+            recommend!"
+          </p>
+          <h4>- Sarah J.</h4>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "Great tools. The ergonomic trowel saved my wrists during spring
+            planting."
+          </p>
+          <h4>- Mike T.</h4>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>
+            "Fast shipping and great customer support when I had questions."
+          </p>
+          <h4>- Emily R.</h4>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="logo-white"><i class="fas fa-leaf"></i> Green Thumb</div>
+          <p>Cultivating joy, one plant at a time.</p>
+        </div>
+
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a
+              href="https://www.instagram.com/mystry_13girl?igsh=ODhvZGoycWlzc3Ji"
+              target="_blank"
+              class="social-link inst"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/shivangi131?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+              target="_blank"
+              class="social-link lin"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://youtube.com/@techiehub-j3p?si=qIqbFZYgejv444-B"
+              target="_blank"
+              class="social-link yt"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <br /><br />
+    </footer>
+
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeProductModal()">&times;</span>
+        <div class="modal-body">
+          <img id="modal-img" src="" alt="" />
+          <div class="modal-info">
+            <h2 id="modal-title">Product Name</h2>
+            <span class="modal-category" id="modal-category">Category</span>
+            <p id="modal-desc">Description goes here.</p>
+            <h3 id="modal-price">$0.00</h3>
+            <div class="modal-actions">
+              <input type="number" id="modal-qty" value="1" min="1" />
+              <button class="btn-primary" id="add-to-cart-btn">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-modal" class="cart-sidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <span class="close-cart" onclick="toggleCart()">&times;</span>
+      </div>
+      <div id="cart-items">
+        <p class="empty-msg">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="total">Total: $<span id="cart-total">0.00</span></div>
+        <button class="btn-primary" onclick="openCheckout()">Buy Now</button>
+      </div>
+    </div>
+
+    <div id="toast">
+      <i class="fas fa-check-circle"></i> Email sent successfully! Check your
+      inbox.
+    </div>
+    <div id="chat-launcher" onclick="toggleChat()">
+      <i class="fas fa-robot"></i>
+    </div>
+
+    <div id="chat-window">
+      <div class="chat-header">
+        <span><i class="fas fa-leaf"></i> Support Bot</span>
+        <span class="close-chat" onclick="toggleChat()">&times;</span>
+      </div>
+      <div id="chat-messages"></div>
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Type your answer..."
+          autocomplete="off"
+        />
+        <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
